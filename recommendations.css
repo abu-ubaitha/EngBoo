@@ -1,0 +1,278 @@
+/* "Personalized Learning Recommendations" - reuses the site's glass cards, Lexend type and
+   .play-btn pills; colours come from the active game-mode background (body.mode-*). */
+
+.reco-section{
+  padding:80px 20px 42px;
+}
+
+.reco-wrap{
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.reco-loading{
+  text-align:center;
+  font-size:1.1rem;
+  font-weight:600;
+  padding:48px 0;
+  opacity:0.9;
+}
+
+#recoBody{
+  transition:opacity 0.3s ease;
+}
+
+#recoBody.reco-refreshing{
+  opacity:0.75;
+}
+
+.reco-card{
+  background:rgba(255,255,255,0.12);
+  border-radius:28px;
+  padding:30px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+
+/* ---------- verdict ---------- */
+
+.reco-verdict h3,
+.reco-error h3{
+  font-size:1.8rem;
+  font-weight:800;
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.reco-message{
+  font-size:1.1rem;
+  line-height:1.6;
+  max-width:62ch;
+}
+
+.reco-label{
+  margin:26px 0 12px;
+  font-weight:700;
+  font-size:1rem;
+}
+
+.reco-courses{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+}
+
+.reco-course{
+  background:rgba(0,0,0,0.24);
+  border-radius:20px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+}
+
+.reco-course h4{
+  font-size:1.2rem;
+  font-weight:800;
+}
+
+.reco-course p{
+  font-size:0.95rem;
+  line-height:1.5;
+  opacity:0.92;
+  margin-bottom:6px;
+}
+
+.reco-soon{
+  margin-top:auto;
+  font-size:0.9rem;
+  font-weight:700;
+  padding:8px 16px;
+  border-radius:999px;
+  border:2px solid rgba(255,255,255,0.4);
+}
+
+.reco-btn{
+  display:inline-block;
+  margin-top:auto;
+  border:none;
+  font:inherit;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.reco-verdict .reco-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:22px;
+}
+
+.reco-verdict .reco-actions .reco-btn,
+.reco-error .reco-btn{
+  margin-top:0;
+}
+
+.reco-error .reco-btn{
+  margin-top:22px;
+}
+
+/* ---------- accuracy meters ---------- */
+
+.reco-meters{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  margin-top:24px;
+}
+
+.reco-meter-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.reco-meter-head h4{
+  font-size:1.3rem;
+  font-weight:800;
+}
+
+.reco-source{
+  font-size:0.9rem;
+  opacity:0.85;
+}
+
+.reco-meter-score{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:14px;
+}
+
+.reco-big{
+  font-size:3.4rem;
+  font-weight:800;
+  line-height:1;
+}
+
+.reco-pill{
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:0.85rem;
+  font-weight:700;
+  background:rgba(255,255,255,0.22);
+}
+
+.reco-pill-ok{
+  background:#fff;
+  color:#1B0C0C;
+}
+
+.reco-pill-low{
+  background:#1B0C0C;
+  color:#fff;
+}
+
+/* The track shows accuracy; the tick shows the target it is judged against. */
+.reco-track{
+  position:relative;
+  height:14px;
+  margin:22px 0 44px;
+  border-radius:999px;
+  background:rgba(0,0,0,0.3);
+}
+
+.reco-fill{
+  height:100%;
+  border-radius:inherit;
+  background:#fff;
+  transition:width 0.7s cubic-bezier(.22,1,.36,1);
+}
+
+.reco-tick{
+  position:absolute;
+  top:-7px;
+  bottom:-7px;
+  width:3px;
+  margin-left:-1.5px;
+  border-radius:2px;
+  background:#fff;
+  box-shadow:0 0 0 2px rgba(0,0,0,0.55);
+}
+
+.reco-tick-label{
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%);
+  margin-top:8px;
+  white-space:nowrap;
+  font-size:0.85rem;
+  font-weight:600;
+}
+
+.reco-tick-right .reco-tick-label{
+  left:auto;
+  right:-2px;
+  transform:none;
+}
+
+.reco-detail{
+  font-size:0.95rem;
+  line-height:1.5;
+  opacity:0.92;
+}
+
+/* ---------- footnote ---------- */
+
+.reco-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  margin-top:22px;
+  padding:0 6px;
+  font-size:0.9rem;
+  line-height:1.5;
+  opacity:0.9;
+}
+
+.reco-link{
+  appearance:none;
+  background:none;
+  border:none;
+  color:inherit;
+  font:inherit;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+
+.reco-link:focus-visible,
+.reco-btn:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:3px;
+}
+
+@media(max-width:720px){
+
+  .reco-section{ padding:56px 16px 28px; }
+  .reco-card{ padding:22px; border-radius:24px; }
+  .reco-meters{ grid-template-columns:1fr; gap:18px; }
+  .reco-verdict h3,
+  .reco-error h3{ font-size:1.45rem; }
+  .reco-big{ font-size:2.8rem; }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .reco-fill,
+  #recoBody{ transition:none; }
+
+}

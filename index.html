@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="recommendations.css">
 
 <style>
 
@@ -1617,6 +1618,7 @@ body{
 
 <div class="nav-links">
   <a href="#games">Games</a>
+  <a href="#recommendations">Recommendations</a>
   <a href="Profile.html">Profile</a>
   <a href="#features">Features</a>
 </div>
@@ -1632,6 +1634,7 @@ body{
 <div class="mobile-menu" id="mobileMenu">
   <button class="mobile-close" id="mobileClose">✕</button>
   <a href="#games">Games</a>
+  <a href="#recommendations">Recommendations</a>
   <a href="Profile.html">Profile</a>
   <a href="#features">Features</a>
 </div>
@@ -1747,6 +1750,18 @@ Typing races, pronunciation battles, speed quizzes, vocabulary PvP, and more are
 </div>
 </div>
 </section>  
+
+<section class="reco-section" id="recommendations" aria-labelledby="recoTitle">
+
+<h2 class="section-title" id="recoTitle">Personalized Learning Recommendations</h2>
+
+<div class="reco-wrap">
+  <div id="recoBody" aria-live="polite" aria-busy="true">
+    <p class="reco-loading">Checking your results…</p>
+  </div>
+</div>
+
+</section>
 
 <section class="leaderboard-section" id="leaderboard">
 
@@ -1948,6 +1963,9 @@ Built with passion for interactive English learning.
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 <script src="supabase.js"></script>
 <script src="storage.js"></script>
+<script src="attempts.js"></script>
+<script src="config.js"></script>
+<script src="recommendations.js"></script>
 <script src="questions/spellbee.js"></script>
 <script src="questions/hangman.js"></script>
 <script src="questions/spot.js"></script>

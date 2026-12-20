@@ -469,6 +469,7 @@ src="assets/sounds/cat-scream.wav">
 
 <script src="supabase.js"></script>
 <script src="storage.js"></script>
+<script src="attempts.js"></script>
 <script src="questions/spellbee.js"></script>
 <script src="questions/hangman.js"></script>
 <script src="questions/spot.js"></script>
@@ -650,6 +651,32 @@ let replayLimit = 2;
 let lives = 3;
 let usedWords = [];
 
+/* ---- Score tracking (Supabase game_attempts). Must never be able to break the game. ---- */
+let correctCount = 0;
+let wrongCount = 0;
+let attemptId = window.EngBooAttempts ? EngBooAttempts.newAttemptId() : null;
+
+function trackAttempt(game){
+  try{
+    if(!window.EngBooAttempts) return;
+    EngBooAttempts.recordAttempt({
+      attemptId: attemptId,
+      game: game,
+      score: score,
+      correct: correctCount,
+      total: correctCount + wrongCount
+    });
+  }catch(e){
+    console.warn("Could not record attempt", e);
+  }
+}
+
+function resetAttemptTracking(){
+  correctCount = 0;
+  wrongCount = 0;
+  attemptId = window.EngBooAttempts ? EngBooAttempts.newAttemptId() : null;
+}
+
 const scoreElement = document.getElementById("score");
 const levelElement = document.getElementById("level");
 const answerInput = document.getElementById("answer");
@@ -813,6 +840,8 @@ function startTimer(){
 
 streak = 0;
 
+wrongCount++;
+
 lives--;
 
 updateLivesUI();
@@ -896,6 +925,7 @@ catHappySound.play();
     }
 
     score++;
+    correctCount++;
     level++;
 
     scoreElement.textContent = score;
@@ -912,6 +942,8 @@ catHappySound.play();
   else{
 
 streak = 0;
+
+wrongCount++;
 
 lives--;
 
@@ -950,6 +982,7 @@ function endGame(){
 
   updateScore("spellbee", score);
   submitScore("spellbee", score);
+  trackAttempt("spellbee");
   spellbeeCat.style.transition = "none";
   spellbeeCat.style.opacity = "0";
   document.getElementById("game-area").style.display = "none";
@@ -972,6 +1005,7 @@ function restartGame(){
   level = 1;
   streak = 0;
 lives = 3;
+  resetAttemptTracking();
 
 updateLivesUI();
 

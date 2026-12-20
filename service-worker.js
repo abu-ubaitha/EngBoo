@@ -1,10 +1,13 @@
-const CACHE_NAME = 'engboo-v1';
+const CACHE_NAME = 'engboo-v2';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './storage.js',
+  './attempts.js',
+  './recommendations.js',
+  './recommendations.css',
   './manifest.json'
 ];
 
