@@ -130,8 +130,20 @@ body{
   align-items:center;
   justify-content:center;
   font-size:1.4rem;
+  line-height:1;
   font-weight:700;
   box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  z-index:1000;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* Makes the actual tappable area bigger than the visible circle (a 42px circle is below
+   the ~44px minimum recommended touch target), without changing how the button looks. */
+.back-btn::before{
+  content:"";
+  position:absolute;
+  inset:-10px;
 }
 
 h1{
@@ -351,6 +363,27 @@ input:focus{
   margin-top:1rem;
   color:#555;
   line-height:1.6;
+  text-align:left;
+}
+
+.mistake-item{
+  margin-bottom:0.9rem;
+  padding-bottom:0.9rem;
+  border-bottom:1px solid #eee;
+}
+
+.mistake-item:last-of-type{
+  border-bottom:none;
+}
+
+.mistake-sentence{
+  font-weight:700;
+  color:#333;
+  margin-bottom:0.25rem;
+}
+
+.mistake-explanation{
+  margin:0;
 }
 
 .share-btn{
@@ -489,7 +522,7 @@ body{
 >
 <div class="game-container" id="game-container">
 
-<a href="index.html" class="back-btn">
+<a href="Games.html" class="back-btn">
 ←
 </a>
 
@@ -985,6 +1018,11 @@ let streak = 0;
 let currentQuestion;
 let selectedWord = null;
 let correctedWords = [];
+
+/* Every mistake made this playthrough: {sentence, explanation}. Shown in full on the
+   game-over screen, so the player sees what they got wrong on every question, not just
+   the last one that cost their final heart. */
+let mistakeLog = [];
 
 /* ---- Score tracking (Supabase game_attempts). Must never be able to break the game. ---- */
 let correctCount = 0;
@@ -1520,6 +1558,11 @@ function handleWrong(){
 
   wrongCount++;
 
+  mistakeLog.push({
+    sentence: currentQuestion.sentence,
+    explanation: currentQuestion.explanation
+  });
+
   hearts--;
 
   updateHearts();
@@ -1647,19 +1690,24 @@ function endGame(){
 
   document.getElementById("final-score").textContent = score;
 
-document.getElementById("explanation").innerHTML = currentQuestion
-? `❌ ${currentQuestion.explanation}`
-: `❌ No explanation available`;
-
  let data = getData();
 let user = data.currentUser;
 
 let best = data.users[user]?.stats?.spot?.best || 0;
 
+let mistakesHtml = mistakeLog.length
+? mistakeLog.map((m, i) => `
+    <div class="mistake-item">
+      <p class="mistake-sentence">${i + 1}. ${m.sentence}</p>
+      <p class="mistake-explanation">❌ ${m.explanation || "No explanation available"}</p>
+    </div>
+  `).join("")
+: `<p>❌ No explanation available</p>`;
+
 document.getElementById("explanation").innerHTML =
 `
-❌ ${currentQuestion?.explanation || "No explanation"}
-<br><br>
+${mistakesHtml}
+<br>
 🏆 Best Score: ${best}
 `;
 
@@ -1671,6 +1719,7 @@ function restartGame(){
   level = 1;
   hearts = 3;
   streak = 0;
+  mistakeLog = [];
   resetAttemptTracking();
 
 spotCat.style.opacity = "1";

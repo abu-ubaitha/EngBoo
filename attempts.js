@@ -187,6 +187,13 @@
     ensureSession().then(flushPendingAttempts).catch(function () {});
   });
 
+  // Used by other modules (stats.js) that need to read game_attempts rows. Reuses this
+  // same client/session rather than creating a second one, so it sees the same account.
+  async function getClient() {
+    await ensureSession();
+    return client();
+  }
+
   window.EngBooAttempts = {
     newAttemptId: newAttemptId,
     recordAttempt: recordAttempt,
@@ -194,6 +201,7 @@
     ensureSession: ensureSession,
     getAccessToken: getAccessToken,
     refreshSession: refreshSession,
+    getClient: getClient,
     currentUsername: currentUsername,
     CHANGED_KEY: CHANGED_KEY
   };

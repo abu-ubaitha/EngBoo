@@ -1,0 +1,185 @@
+.pf-wrap{
+  max-width:720px;
+  margin:0 auto;
+  padding:20px 18px 40px;
+}
+
+.pf-header-card{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:rgba(255,255,255,0.14);
+  border-radius:24px;
+  padding:22px;
+  backdrop-filter:blur(10px);
+}
+
+.pf-avatar{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.pf-header-card h1{
+  font-size:1.5rem;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.pf-header-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.pf-header-badges span{
+  font-size:0.78rem;
+  font-weight:700;
+  background:rgba(0,0,0,0.2);
+  padding:5px 11px;
+  border-radius:999px;
+}
+
+.pf-tabs{
+  display:flex;
+  gap:6px;
+  margin:18px 0;
+  overflow-x:auto;
+}
+
+.pf-tab{
+  flex:1;
+  min-width:fit-content;
+  border:none;
+  background:rgba(255,255,255,0.14);
+  color:#1B0C0C;
+  font-weight:700;
+  padding:10px 16px;
+  border-radius:999px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.pf-tab.is-active{
+  background:#121212;
+  color:#E7E1B1;
+}
+
+.pf-panel-title{
+  font-size:1.15rem;
+  font-weight:800;
+  margin-bottom:14px;
+}
+
+.pf-stat-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.pf-stat-card{
+  background:rgba(255,255,255,0.14);
+  border-radius:18px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.pf-stat-card strong{
+  font-size:1.3rem;
+  font-weight:800;
+}
+
+.pf-stat-card span{
+  font-size:0.78rem;
+  font-weight:600;
+  opacity:0.8;
+  text-transform:uppercase;
+}
+
+.pf-last-played{
+  margin-top:16px;
+  font-size:0.9rem;
+  opacity:0.85;
+}
+
+.pf-courses-link{
+  display:inline-block;
+  margin-top:16px;
+}
+
+.skill-row{
+  background:rgba(255,255,255,0.14);
+  border-radius:16px;
+  padding:14px 16px;
+  margin-bottom:10px;
+}
+
+.skill-row-top{
+  display:flex;
+  justify-content:space-between;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.skill-row-value{
+  font-weight:700;
+  opacity:0.9;
+}
+
+.skill-row-track{
+  height:8px;
+  border-radius:999px;
+  background:rgba(0,0,0,0.25);
+  overflow:hidden;
+}
+
+.skill-row-fill{
+  height:100%;
+  background:#fff;
+  border-radius:inherit;
+}
+
+.history-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  background:rgba(255,255,255,0.14);
+  border-radius:14px;
+  padding:12px 16px;
+  margin-bottom:8px;
+  font-size:0.9rem;
+  font-weight:600;
+}
+
+.pf-settings-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#1B0C0C;
+  text-decoration:none;
+  font-weight:700;
+  background:rgba(255,255,255,0.14);
+  padding:14px 16px;
+  border-radius:14px;
+  margin-bottom:14px;
+}
+
+.pf-logout-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:none;
+  background:#d64545;
+  color:#fff;
+  font-weight:700;
+  font-size:0.95rem;
+  padding:14px 16px;
+  border-radius:14px;
+  cursor:pointer;
+  width:100%;
+  touch-action:manipulation;
+}

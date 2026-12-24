@@ -1,0 +1,24 @@
+.all-courses-section{
+  padding:20px 20px 42px;
+}
+
+.course-tag{
+  display:inline-block;
+  margin-bottom:8px;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:0.72rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.02em;
+}
+
+.course-tag-recommended{
+  background:#1B0C0C;
+  color:#fff;
+}
+
+.course-tag-ok{
+  background:rgba(255,255,255,0.3);
+  color:#1B0C0C;
+}

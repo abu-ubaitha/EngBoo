@@ -1,13 +1,36 @@
-const CACHE_NAME = 'engboo-v2';
+const CACHE_NAME = 'engboo-v4';
 const ASSETS = [
   './',
   './index.html',
+  './Games.html',
+  './Courses.html',
+  './Rankings.html',
+  './Profile.html',
+  './About.html',
   './styles.css',
+  './page-base.css',
+  './app-shell.css',
+  './dashboard.css',
+  './games.css',
+  './courses.css',
+  './rankings.css',
+  './profile.css',
+  './recommendations.css',
   './app.js',
   './storage.js',
   './attempts.js',
   './recommendations.js',
-  './recommendations.css',
+  './stats.js',
+  './wallet.js',
+  './questions/hangman-words.js',
+  './nav-shell.js',
+  './dashboard.js',
+  './course-preview.js',
+  './games.js',
+  './courses.js',
+  './rankings.js',
+  './profile.js',
+  './config.js',
   './manifest.json'
 ];
 

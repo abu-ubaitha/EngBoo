@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="copyright" content="EngBoo 2026">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>About - EngBoo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="page-base.css">
+<link rel="stylesheet" href="app-shell.css">
+</head>
+<body class="mode-spellbee">
+
+<section class="reviews" id="reviews">
+
+<h2 class="section-title">Player Reviews</h2>
+
+<div class="reviews-grid" id="reviewsGrid"></div>
+
+</section>
+
+<section class="features" id="features">
+
+<h2 class="section-title">Why EngBoo Feels Entertaining?</h2>
+
+<div class="features-grid">
+
+
+<div class="feature-card">
+<h3>🎮 Arcade Feel</h3>
+<p>
+Heavy animations, smooth transitions, combo streaks, and immersive game energy.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>🧠 Learn Effortlessly</h3>
+<p>
+EngBoo turns grammar, spelling, and vocabulary into fast arcade-style challenges that feel fun instead of stressful.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>⚡ Improve English Faster</h3>
+<p>
+Short competitive game rounds help train memory, reaction speed, spelling accuracy, and sentence correction naturally.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>🌍 Learn Anywhere</h3>
+<p>
+Play smoothly on phones, tablets, and computers with responsive controls designed for every screen size.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>👁️ Easy To Read</h3>
+<p>
+Built with accessibility-focused typography and responsive layouts for comfortable reading across phones, tablets, and desktops.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="faq" id="faq">
+
+<h2 class="section-title">FAQ</h2>
+
+<div class="faq-item">
+<div class="faq-question">Is EngBoo free? 😻</div>
+<div class="faq-answer">
+Yes. all games are completely free to play.
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">I found a bug 🙀</div>
+<div class="faq-answer">
+The website is beta, prone to bugs.<a href="mailto:zaptrone.designs@gmail.com">reach out to us</a> so we can resolve it.
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">How to Leave review? 😽</div>
+<div class="faq-answer">
+Send your honest review to <a href="mailto:zaptrone.designs@gmail.com">our mail</a> also include star rating out of 5 and your EngBoo username.
+</div>
+</div>
+
+
+
+</section>
+
+<footer id="footer">
+
+<h2 style="
+font-size:2.2rem;
+margin-bottom:40px;
+font-weight:800;
+text-align:center;
+">
+EngBoo Policies
+</h2>
+
+<div class="footer-grid">
+
+<div class="footer-column">
+
+<h3>📜 Terms of Service</h3>
+
+<p>
+By using EngBoo, you agree to use the platform responsibly and respectfully. Copying, exploiting, redistributing, reverse engineering, or damaging the platform or its content without permission is prohibited.
+</p>
+
+</div>
+
+<div class="footer-divider"></div>
+
+<div class="footer-column">
+
+<h3>🔒 Privacy Policy</h3>
+
+<p>
+EngBoo currently stores minimal user information. Future account systems may securely store usernames, settings, and gameplay progress to improve user experience.
+</p>
+
+</div>
+
+<div class="footer-divider"></div>
+
+<div class="footer-column">
+
+<h3>💌 Contact</h3>
+
+<p>
+For feedback, bug reports, collaborations, or business inquiries:
+<br><br>
+
+<a href="mailto:zaptrone.designs@gmail.com">Email Us</a>
+</p>
+
+</div>
+
+<div class="footer-divider"></div>
+
+<div class="footer-column">
+
+<h3>© Copyright</h3>
+
+<p>
+© 2026 EngBoo. All Rights Reserved.
+<br><br>
+
+All branding, UI designs, visuals, animations, source code, game concepts, and content belonging to EngBoo are protected under copyright and intellectual property laws.
+
+Unauthorized copying or redistribution is prohibited.
+</p>
+
+</div>
+
+</div>
+
+<p class="footer-bottom-text">
+Built with passion for interactive English learning.
+</p>
+
+</footer>
+
+
+<script src="storage.js"></script>
+<script src="nav-shell.js" defer></script>
+
+<script>
+
+const reviews = [
+    {
+    username:'Katie',
+    avatar:'assets/cat/catlogo.png',
+    stars:5,
+    date:'May 21, 2026',
+    text:'The game was entertaining to play and very nice :3'
+  },
+  {
+    username:'Ayla',
+    avatar:'assets/cat/catlogo.png',
+    stars:5,
+    date:'May 23, 2026',
+    text:'wow! if u see this is a most entertaining way to learn english, i think everyone should play this game, not only kids. my lil sis loves it! '
+  },
+  {
+    username:'S',
+    avatar:'assets/cat/catlogo.png',
+    stars:5,
+    date:'May 22, 2026',
+    text:'app romba useful ah iruku, especially English improve panna helpful ah iruku easy to understand. Learning experience smooth ah iruku, Good job, beginners-ku romba helpful app'
+  },
+  {
+    username:'hsn',
+    avatar:'assets/cat/catlogo.png',
+    stars:4,
+    date:'May 22, 2026',
+    text:'Good 👍🏿, Could improve the hangman keyboard 😘'
+  }
+];
+
+
+function loadReviews(){
+  const reviewsGrid = document.getElementById('reviewsGrid');
+  if (!reviewsGrid) return;
+
+  reviewsGrid.innerHTML = reviews.map(review => {
+    const stars = '★'.repeat(review.stars) + '☆'.repeat(5 - review.stars);
+    return `
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-author">
+            <img src="${review.avatar}" alt="${review.username} avatar" class="review-avatar" />
+            <div class="review-meta">
+              <div class="review-name">${review.username}</div>
+              <div class="review-date">${review.date}</div>
+            </div>
+          </div>
+          <div class="review-stars">${stars}</div>
+        </div>
+        <div class="review-text">${review.text}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+
+document.addEventListener("DOMContentLoaded", loadReviews);
+
+const faqQuestions = document.querySelectorAll('.faq-question');
+
+faqQuestions.forEach(question=>{
+
+  question.addEventListener('click',()=>{
+
+    const answer = question.nextElementSibling;
+
+    if(answer.style.display === 'block'){
+      answer.style.display = 'none';
+    }
+
+    else{
+      answer.style.display = 'block';
+    }
+
+  });
+
+});
+
+
+</script>
+
+</body>
+</html>

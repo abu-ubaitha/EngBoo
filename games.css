@@ -1,0 +1,64 @@
+.game-stats{
+  display:flex;
+  gap:14px;
+  margin:14px 0;
+  flex-wrap:wrap;
+}
+
+.game-stats > div{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.game-stats strong{
+  font-size:1.25rem;
+  font-weight:800;
+}
+
+.game-stats span{
+  font-size:0.72rem;
+  font-weight:600;
+  opacity:0.75;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+}
+
+.game-stats-empty{
+  display:inline-block;
+  margin:14px 0;
+  font-size:0.85rem;
+  font-weight:600;
+  opacity:0.8;
+}
+
+.games-filter-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  padding:0 20px 36px;
+}
+
+.games-filter-chip{
+  border:2px solid rgba(255,255,255,0.4);
+  background:transparent;
+  color:#fff;
+  font-weight:700;
+  font-size:0.85rem;
+  padding:9px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.games-filter-chip.is-active{
+  background:#121212;
+  color:#E7E1B1;
+  border-color:#121212;
+}
+
+.games-filter-chip:disabled{
+  opacity:0.45;
+  cursor:not-allowed;
+}

@@ -2,155 +2,79 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Profile - EngBoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css">
-
-<style>
-body{
-  font-family: Arial, sans-serif;
-  background: #0f0f0f;
-  color: white;
-  margin:0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:100vh;
-}
-
-.card{
-  background: rgba(255,255,255,0.08);
-  padding:30px;
-  border-radius:20px;
-  text-align:center;
-  min-width:300px;
-  backdrop-filter: blur(10px);
-}
-
-button{
-  margin-top:20px;
-  padding:10px 20px;
-  border:none;
-  border-radius:10px;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-.logout-btn{
-  background: red;
-  color: white;
-}
-
-.back-btn{
-  background:#444;
-  color:white;
-  margin-right:10px;
-}
-
-.grid{
-  display:grid;
-  gap:15px;
-  margin-top:20px;
-}
-
-.game-card{
-  background: rgba(255,255,255,0.1);
-  padding:15px;
-  border-radius:12px;
-  text-align:left;
-}
-
-.logo
-{
-  margin-bottom:20px;
-  position:center;
-  display:flex;
-  align-items:center;
-}
-
-</style>
+<link rel="stylesheet" href="page-base.css">
+<link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="profile.css">
 </head>
 
-<body>
+<body class="mode-spellbee">
 
-<div class="card">
-<h1>Profile</h1>
-<img src="assets/cat/catlogo.png" alt="Logo" class="logo" style="width:50%;">
-  <div id="profile"></div>
+<div class="pf-wrap">
 
-  <div>
-    <button class="back-btn" onclick="goBack()">⬅️ Back</button>
-    <button class="logout-btn" onclick="logout()">📤 Logout</button>
+  <div class="pf-header-card">
+    <img src="assets/cat/catlogo.png" alt="" class="pf-avatar">
+    <div>
+      <h1 id="pfUsername">Player</h1>
+      <div class="pf-header-badges">
+        <span id="pfLevel">Level 1</span>
+        <span><i class="fa-solid fa-star"></i> <span id="pfXp">0</span> XP</span>
+        <span><i class="fa-solid fa-fire"></i> <span id="pfStreak">0</span>-day streak</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf-tabs" role="tablist">
+    <button type="button" class="pf-tab is-active" data-tab="overview">Overview</button>
+    <button type="button" class="pf-tab" data-tab="skills">Skills</button>
+    <button type="button" class="pf-tab" data-tab="history">History</button>
+    <button type="button" class="pf-tab" data-tab="settings">Settings</button>
+  </div>
+
+  <div class="pf-panel" id="pf-panel-overview">
+    <div class="pf-stat-grid">
+      <div class="pf-stat-card"><strong id="pfAccuracy">&ndash;</strong><span>Overall Accuracy</span></div>
+      <div class="pf-stat-card"><strong id="pfGamesPlayed">0</strong><span>Games Played</span></div>
+      <div class="pf-stat-card"><strong id="pfStrongest">&ndash;</strong><span>Strongest Skill</span></div>
+      <div class="pf-stat-card"><strong id="pfWeakest">&ndash;</strong><span>Needs Practice</span></div>
+    </div>
+    <p class="pf-last-played">Last played: <span id="pfLastPlayed">&ndash;</span></p>
+    <a class="play-btn pf-courses-link" href="Courses.html">View my course recommendations</a>
+  </div>
+
+  <div class="pf-panel" id="pf-panel-skills" hidden>
+    <h2 class="pf-panel-title">English Skill Performance</h2>
+    <div id="pfSkillsList"></div>
+  </div>
+
+  <div class="pf-panel" id="pf-panel-history" hidden>
+    <h2 class="pf-panel-title">Recent Games</h2>
+    <div id="pfHistoryList"></div>
+  </div>
+
+  <div class="pf-panel" id="pf-panel-settings" hidden>
+    <h2 class="pf-panel-title">Settings</h2>
+    <a class="pf-settings-link" href="About.html"><i class="fa-solid fa-circle-info"></i> About &amp; Policies</a>
+    <button class="pf-logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
   </div>
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="supabase.js"></script>
 <script src="storage.js"></script>
-<script src="questions/spellbee.js"></script>
-<script src="questions/hangman.js"></script>
-<script src="questions/spot.js"></script>
-<script src="app.js"></script>
-
-<script>
-function loadProfile(){
-
-  let data = getData();
-  let user = data.currentUser;
-
-  if(!user){
-    window.location.href = "login.html";
-    return;
-  }
-
-  let stats = data.users[user].stats || {};
-
-  // SAFE FALLBACKS
-  let spellbee = stats.spellbee || { plays: 0, best: 0 };
-  let hangman = stats.hangman || { plays: 0, best: 0 };
-  let spot = stats.spot || { plays: 0, best: 0 };
-
-  let joined = new Date(data.users[user].joinedAt).toLocaleDateString();
-
-  document.getElementById("profile").innerHTML = `
-    <p><b>Username:</b> ${user}</p>
-    <p><b>Joined:</b> ${joined}</p>
-
-    <div class="grid">
-
-      <div class="game-card">
-        <b>📘 SpellBee</b><br>
-        Plays: ${spellbee.plays}<br>
-        Best: ${spellbee.best}
-      </div>
-
-      <div class="game-card">
-        <b>🕹 Hangman</b><br>
-        Plays: ${hangman.plays}<br>
-        Best: ${hangman.best}
-      </div>
-
-      <div class="game-card">
-        <b>🔍 Spot The Error</b><br>
-        Plays: ${spot.plays}<br>
-        Best: ${spot.best}
-      </div>
-
-    </div>
-  `;
-}
-
-function goBack(){
-  window.location.href = "index.html";
-}
-
-function logout(){
-  logoutUser();
-  window.location.href = "index.html";
-}
-
-window.addEventListener("load", loadProfile);
-</script>
+<script src="attempts.js"></script>
+<script src="config.js"></script>
+<script src="stats.js"></script>
+<script src="wallet.js"></script>
+<script src="nav-shell.js" defer></script>
+<script src="profile.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,238 @@
+/* Home page only: no page scroll - everything fits in one screen, with its own
+   internal auto-rotating carousel instead of a long scrolling list of cards.
+   A flex column (header, then content) so the content area is exactly
+   "whatever height is left after the header", with no height guessing. */
+html:has(body.home-page),
+body.home-page{
+  height:100dvh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+body.home-page .eb-header{
+  flex-shrink:0;
+}
+
+.hero[hidden],
+.dashboard[hidden]{
+  display:none !important;
+}
+
+body.home-page .hero{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  justify-content:flex-start;
+  padding:20px 20px 30px;
+}
+
+.dashboard{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  padding:14px 18px calc(14px + var(--eb-dock-height,64px) + env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;
+}
+
+.dash-welcome{
+  text-align:center;
+  flex-shrink:0;
+  margin-bottom:10px;
+}
+
+.dash-welcome h1{
+  font-size:1.3rem;
+  font-weight:800;
+}
+
+.home-carousel{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  background:rgba(255,255,255,0.12);
+  border-radius:24px;
+  overflow:hidden;
+}
+
+.home-carousel-track{
+  flex:1;
+  min-height:0;
+  display:flex;
+  transition:transform 0.55s cubic-bezier(.65,0,.35,1);
+  touch-action:pan-y;
+}
+
+.home-slide{
+  flex:0 0 100%;
+  min-width:100%;
+  overflow-y:auto;
+  padding:20px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.home-slide-title{
+  font-size:1.1rem;
+  font-weight:800;
+  margin-bottom:14px;
+  text-align:center;
+}
+
+.home-carousel-dots{
+  flex-shrink:0;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding:10px 0 14px;
+}
+
+.home-carousel-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  border:none;
+  padding:0;
+  cursor:pointer;
+}
+
+.home-carousel-dot.is-active{
+  background:#fff;
+  width:22px;
+  border-radius:999px;
+}
+
+/* ---- slide 1: game modes ---- */
+
+.home-modes-grid{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  width:100%;
+  max-width:360px;
+}
+
+.home-mode-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 18px;
+  border-radius:18px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  font-size:1.05rem;
+  background:rgba(0,0,0,0.2);
+}
+
+.home-mode-card i{
+  font-size:1.3rem;
+  width:28px;
+  text-align:center;
+}
+
+.home-mode-spellbee{ background:linear-gradient(135deg,#ff6a3d,#ff3c00); }
+.home-mode-spot{ background:linear-gradient(135deg,#3da9ff,#1d5fd6); }
+.home-mode-hangman{ background:linear-gradient(135deg,#6a4dff,#3d1dd6); }
+
+/* ---- slide 2: high scores ---- */
+
+.home-scores-list{
+  width:100%;
+  max-width:360px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.home-score-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.2);
+  border-radius:16px;
+  padding:14px 18px;
+  font-weight:700;
+}
+
+.home-score-row span:last-child{
+  font-weight:800;
+  font-size:1.1rem;
+}
+
+/* ---- slide 3: word of the day ---- */
+
+.home-word-card{
+  width:100%;
+  max-width:360px;
+  background:rgba(0,0,0,0.2);
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+}
+
+.home-word-card h3{
+  font-size:1.6rem;
+  font-weight:800;
+  text-transform:capitalize;
+  margin-bottom:10px;
+}
+
+.home-word-card p{
+  font-size:0.9rem;
+  line-height:1.5;
+  margin-bottom:8px;
+}
+
+.home-word-card .home-word-example{
+  font-style:italic;
+  opacity:0.85;
+}
+
+/* ---- slide 4: resume ---- */
+
+.dash-continue-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  background:rgba(0,0,0,0.2);
+  border-radius:20px;
+  padding:22px;
+  width:100%;
+  max-width:360px;
+  text-align:center;
+}
+
+.dash-continue-label{
+  font-size:0.75rem;
+  font-weight:700;
+  text-transform:uppercase;
+  opacity:0.8;
+}
+
+.dash-continue-game{
+  font-size:1.3rem;
+  font-weight:800;
+}
+
+.dash-continue-score{
+  font-size:0.9rem;
+  opacity:0.85;
+}
+
+.dash-link-btn{
+  display:inline-block;
+  margin-top:14px;
+  font-weight:700;
+  color:inherit;
+  text-decoration:underline;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .home-carousel-track{ transition:none; }
+}

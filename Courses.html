@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="copyright" content="EngBoo 2026">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Courses - EngBoo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="page-base.css">
+<link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="recommendations.css">
+<link rel="stylesheet" href="courses.css">
+</head>
+<body class="mode-spellbee">
+
+<section class="reco-section" id="recommendations" aria-labelledby="recoTitle">
+
+<h2 class="section-title" id="recoTitle">Personalized Learning Recommendations</h2>
+
+<div class="reco-wrap">
+  <div id="recoBody" aria-live="polite" aria-busy="true">
+    <p class="reco-loading">Checking your results&hellip;</p>
+  </div>
+</div>
+
+</section>
+
+<section class="all-courses-section" aria-labelledby="allCoursesTitle">
+
+<h2 class="section-title" id="allCoursesTitle">All Courses</h2>
+
+<div class="reco-wrap" id="allCoursesBody">
+  <p class="reco-loading">Loading courses&hellip;</p>
+</div>
+
+</section>
+
+<section class="all-courses-section" aria-labelledby="comingCoursesTitle">
+
+<h2 class="section-title" id="comingCoursesTitle">Coming Soon</h2>
+
+<div class="reco-wrap">
+  <div class="reco-courses">
+    <div class="reco-course">
+      <h4>Vocabulary Course</h4>
+      <p>Build your word bank with the words that come up most in the Hangman game.</p>
+      <span class="reco-soon">Course opening soon</span>
+    </div>
+    <div class="reco-course">
+      <h4>Listening Course</h4>
+      <p>Practice understanding spoken English at a natural pace.</p>
+      <span class="reco-soon">Course opening soon</span>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="supabase.js"></script>
+<script src="storage.js"></script>
+<script src="attempts.js"></script>
+<script src="config.js"></script>
+<script src="stats.js"></script>
+<script src="wallet.js"></script>
+<script src="nav-shell.js" defer></script>
+<script src="recommendations.js"></script>
+<script src="courses.js"></script>
+
+</body>
+</html>

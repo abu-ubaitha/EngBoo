@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="copyright" content="EngBoo 2026">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Rankings - EngBoo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="page-base.css">
+<link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="rankings.css">
+</head>
+<body class="mode-spellbee">
+
+<section class="leaderboard-section" id="leaderboard">
+
+<h2 class="section-title">Top Players</h2>
+
+<p class="rankings-note">All-time rankings, by best score. (Weekly/monthly rankings would need score history to be stored over time &mdash; not yet tracked.)</p>
+
+<div class="leaderboard-tabs" role="tablist">
+  <button type="button" class="leaderboard-tab active" data-mode="spellbee">Spell Bee</button>
+  <button type="button" class="leaderboard-tab" data-mode="spot">Spot The Error</button>
+  <button type="button" class="leaderboard-tab" data-mode="hangman">Hangman</button>
+</div>
+
+<div class="leaderboard-content" id="leaderboardContent"></div>
+
+<div id="yourRankBody"></div>
+
+</section>
+
+<div class="profile-modal-backdrop" id="profileModalBackdrop" aria-hidden="true">
+  <div class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <button class="mobile-close modal-close" id="profileModalClose">&times;</button>
+    <div class="modal-header">
+      <img src="assets/cat/catlogo.png" alt="Player avatar" class="modal-avatar" id="modalAvatar">
+      <div>
+        <div class="modal-title" id="profileModalTitle">Player Name</div>
+        <div class="modal-subtitle" id="modalSubtitle">Rookie tier</div>
+      </div>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-detail"><span>Best Score</span><strong id="modalScore">0</strong></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="supabase.js"></script>
+<script src="storage.js"></script>
+<script src="attempts.js"></script>
+<script src="config.js"></script>
+<script src="stats.js"></script>
+<script src="wallet.js"></script>
+<script src="nav-shell.js" defer></script>
+<script src="rankings.js"></script>
+
+</body>
+</html>

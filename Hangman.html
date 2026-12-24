@@ -115,8 +115,20 @@ body{
   align-items:center;
   justify-content:center;
   font-size:1.4rem;
+  line-height:1;
   font-weight:700;
   box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  z-index:1000;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* Makes the actual tappable area bigger than the visible circle (a 42px circle is below
+   the ~44px minimum recommended touch target), without changing how the button looks. */
+.back-btn::before{
+  content:"";
+  position:absolute;
+  inset:-10px;
 }
 
 h1{
@@ -441,7 +453,7 @@ h1{
 <div class="cat-mascot">
   <img id="cat-img" src="assets/cat/sitting-cat.png">
 </div>
-<a href="index.html" class="back-btn">
+<a href="Games.html" class="back-btn">
 ←
 </a>
 
@@ -567,7 +579,12 @@ id="cat-scream-sound"
 src="assets/sounds/cat-scream.wav">
 </audio>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="supabase.js"></script>
+<script src="questions/hangman-words.js"></script>
 <script src="storage.js"></script>
+<script src="attempts.js"></script>
+<script src="wallet.js"></script>
 <script>
 
 let usedWords = [];
@@ -603,580 +620,41 @@ document.getElementById("win-sound");
 
 streakSound.volume = 0.15;
 
-const words = [
-
-/* EASY */
-
-{
-word:"cat",
-hint:"small pet animal",
-definition:"A small domesticated animal.",
-example:"The cat is sleeping."
-},
-{
-word:"book",
-hint:"used for reading",
-definition:"A set of written pages.",
-example:"I read a book."
-},
-{
-word:"water",
-hint:"drinkable liquid",
-definition:"Clear liquid essential for life.",
-example:"Drink more water."
-},
-{
-word:"table",
-hint:"has four legs",
-definition:"Furniture with a flat top.",
-example:"The book is on the table."
-},
-{
-word:"chair",
-hint:"you sit on it",
-definition:"A seat for one person.",
-example:"She sat on the chair."
-},
-{
-word:"phone",
-hint:"used to call",
-definition:"A device for communication.",
-example:"He used his phone."
-},
-{
-word:"pen",
-hint:"used to write",
-definition:"An ink writing tool.",
-example:"I lost my pen."
-},
-{
-word:"milk",
-hint:"white drink",
-definition:"A white liquid from animals.",
-example:"She drinks milk."
-},
-{
-word:"sun",
-hint:"bright star in sky",
-definition:"The star at the center of our solar system.",
-example:"The sun is hot."
-},
-{
-word:"star",
-hint:"twinkles at night",
-definition:"A glowing space object.",
-example:"I saw a star."
-},
-
-{
-word:"apple",
-hint:"A red fruit",
-definition:"A fruit that grows on trees.",
-example:"I ate an apple."
-},
-
-{
-word:"purse",
-hint:"used to store money",
-definition:"A small bag carried in the hand.",
-example:"She kept her wallet in her purse."
-},
-
-{
-word:"car",
-hint:"used to travel",
-definition:"A vehicle with four wheels.",
-example:"He drives a car."
-},
-
-{
-word:"keyboard",
-hint:"used for typing",
-definition:"A panel of keys for inputting text into a computer.",
-example:"She types quickly on her keyboard."
-},
-
-{
-word:"banana",
-hint:"A yellow fruit",
-definition:"A long curved fruit.",
-example:"Bananas are rich in potassium."
-},
-
-{
-word:"teacher",
-hint:"Works at school",
-definition:"A person who teaches students.",
-example:"My teacher is kind."
-},
-
-{
-word:"school",
-hint:"Place for learning",
-definition:"A place where students study.",
-example:"The school opens at 8 AM."
-},
-
-{
-word:"garden",
-hint:"Place with flowers",
-definition:"An area used for growing plants.",
-example:"The garden looks beautiful."
-},
-
-{
-word:"window",
-hint:"Made of glass",
-definition:"An opening in a wall for light and air.",
-example:"She opened the window."
-},
-
-{
-word:"bottle",
-hint:"Used for drinking",
-definition:"A container for liquids.",
-example:"He filled the bottle with water."
-},
-
-{
-word:"doctor",
-hint:"Treats sick people",
-definition:"A medical professional.",
-example:"The doctor gave medicine."
-},
-
-{
-word:"pencil",
-hint:"Used for writing",
-definition:"A tool used for writing or drawing.",
-example:"My pencil is sharp."
-},
-
-{
-word:"rainbow",
-hint:"Appears after rain",
-definition:"A colorful arc in the sky.",
-example:"We saw a rainbow yesterday."
-},
-
-{
-word:"river",
-hint:"flows to the sea",
-definition:"A large natural stream of water.",
-example:"The river is calm."
-},
-{
-word:"movie",
-hint:"a film to watch",
-definition:"A story recorded on camera for viewing.",
-example:"We watched a movie tonight."
-},
-{
-word:"pizza",
-hint:"savory flatbread",
-definition:"A dish with cheese and toppings on dough.",
-example:"He ordered a pizza."
-},
-{
-word:"socks",
-hint:"worn on feet",
-definition:"Soft coverings worn on feet.",
-example:"Her socks are warm."
-},
-{
-word:"clock",
-hint:"tells the time",
-definition:"A device for showing the time of day.",
-example:"The clock struck noon."
-},
-{
-word:"bread",
-hint:"baked grain food",
-definition:"A staple food made from flour and water.",
-example:"She sliced the bread."
-},
-
-/* MEDIUM */
-
-{
-word:"dinosaur",
-hint:"extinct giant animal",
-definition:"Large prehistoric reptiles.",
-example:"Dinosaurs lived long ago."
-},
-{
-word:"volcano",
-hint:"erupts lava",
-definition:"A mountain that releases lava.",
-example:"The volcano erupted."
-},
-{
-word:"triangle",
-hint:"3 sides shape",
-definition:"A three-sided polygon.",
-example:"Draw a triangle."
-},
-{
-word:"oxygen",
-hint:"we breathe it",
-definition:"A gas essential for life.",
-example:"Humans need oxygen."
-},
-{
-word:"computerization",
-hint:"use of computers",
-definition:"Process of using computers in systems.",
-example:"Office computerization improved speed."
-},
-{
-word:"calendar",
-hint:"shows dates",
-definition:"A system of organizing days.",
-example:"Check the calendar."
-},
-{
-word:"telescope",
-hint:"see stars closer",
-definition:"An instrument for viewing distant objects.",
-example:"He used a telescope."
-},
-{
-word:"population",
-hint:"number of people",
-definition:"Total number of people in an area.",
-example:"India has a large population."
-},
-{
-word:"competition",
-hint:"people compete",
-definition:"A contest between people.",
-example:"She won the competition."
-},
-{
-word:"festival",
-hint:"celebration",
-definition:"A cultural celebration event.",
-example:"Diwali is a festival."
-},
-
-{
-word:"astronaut",
-hint:"Travels to space",
-definition:"A person trained for space travel.",
-example:"The astronaut entered the rocket."
-},
-
-{
-word:"computer",
-hint:"Electronic machine",
-definition:"A device used for processing data.",
-example:"I use a computer for coding."
-},
-
-{
-word:"elephant",
-hint:"A very large animal",
-definition:"The largest land animal.",
-example:"The elephant sprayed water."
-},
-
-{
-word:"mountain",
-hint:"Very tall landform",
-definition:"A large natural elevation of the earth.",
-example:"They climbed the mountain."
-},
-
-{
-word:"internet",
-hint:"Connects the world",
-definition:"A global computer network.",
-example:"The internet is very useful."
-},
-
-{
-word:"hospital",
-hint:"Place for patients",
-definition:"A place where people receive medical care.",
-example:"She works in a hospital."
-},
-
-{
-word:"diamond",
-hint:"Very expensive stone",
-definition:"A precious gemstone.",
-example:"The diamond sparkled brightly."
-},
-
-{
-word:"language",
-hint:"Used for communication",
-definition:"A system of words and grammar.",
-example:"English is an international language."
-},
-
-{
-word:"football",
-hint:"Popular sport",
-definition:"A game played with a ball.",
-example:"They played football after school."
-},
-
-{
-word:"airplane",
-hint:"Flies in the sky",
-definition:"A powered flying vehicle.",
-example:"The airplane landed safely."
-},
-
-{
-word:"camera",
-hint:"captures photos",
-definition:"A device used to take pictures.",
-example:"She used a camera on vacation."
-},
-{
-word:"jacket",
-hint:"keeps you warm",
-definition:"A piece of clothing worn on the upper body.",
-example:"He wore a jacket when it was cold."
-},
-{
-word:"library",
-hint:"houses many books",
-definition:"A place where books are kept for reading.",
-example:"She studies at the library."
-},
-{
-word:"planet",
-hint:"orbits the sun",
-definition:"A celestial body moving around a star.",
-example:"Earth is a planet."
-},
-{
-word:"bicycle",
-hint:"ride with two wheels",
-definition:"A vehicle with two wheels powered by pedaling.",
-example:"He rode his bicycle to the park."
-},
-{
-word:"forest",
-hint:"filled with trees",
-definition:"A large area covered chiefly with trees and undergrowth.",
-example:"The forest was full of birds."
-},
-
-/* HARD */
-
-{
-word:"consciousness",
-hint:"awareness of mind",
-definition:"State of being aware.",
-example:"He lost consciousness."
-},
-{
-word:"hypothesis",
-hint:"scientific guess",
-definition:"A testable idea in science.",
-example:"They tested the hypothesis."
-},
-{
-word:"bureaucracy",
-hint:"government system",
-definition:"System of official rules and offices.",
-example:"Bureaucracy slows work."
-},
-{
-word:"subconscious",
-hint:"hidden mind",
-definition:"Part of mind not fully aware.",
-example:"Subconscious thoughts affect behavior."
-},
-{
-word:"infrastructure",
-hint:"basic systems",
-definition:"Basic physical systems of a country.",
-example:"Roads are infrastructure."
-},
-{
-word:"artificial",
-hint:"not natural",
-definition:"Made by humans.",
-example:"Artificial intelligence is growing."
-},
-{
-word:"innovation",
-hint:"new idea",
-definition:"Introduction of new ideas.",
-example:"Innovation drives progress."
-},
-{
-word:"interpretation",
-hint:"meaning of something",
-definition:"Explanation of meaning.",
-example:"His interpretation was wrong."
-},
-{
-word:"transformation",
-hint:"big change",
-definition:"Complete change in form.",
-example:"The city saw transformation."
-},
-{
-word:"methodology",
-hint:"system of methods",
-definition:"A system of methods used.",
-example:"Research methodology is important."
-},
-
-{
-word:"psychology",
-hint:"Study of the mind",
-definition:"Science of human behavior and mind.",
-example:"She studies psychology."
-},
-
-{
-word:"philosophy",
-hint:"Study of existence and thinking",
-definition:"The study of fundamental questions about life.",
-example:"He enjoys reading philosophy."
-},
-
-{
-word:"architecture",
-hint:"Designing buildings",
-definition:"The art of designing structures.",
-example:"She studies architecture."
-},
-
-{
-word:"entrepreneur",
-hint:"Starts businesses",
-definition:"A person who creates and runs businesses.",
-example:"The entrepreneur launched a startup."
-},
-
-{
-word:"encyclopedia",
-hint:"Large knowledge book",
-definition:"A book containing information on many subjects.",
-example:"He searched the encyclopedia."
-},
-
-{
-word:"communication",
-hint:"Sharing information",
-definition:"The process of exchanging ideas.",
-example:"Communication skills are important."
-},
-
-{
-word:"responsibility",
-hint:"A duty or obligation",
-definition:"Something you are expected to do.",
-example:"Cleaning the room is your responsibility."
-},
-
-{
-word:"electricity",
-hint:"Powers devices",
-definition:"A form of energy from electric charge.",
-example:"The electricity went out."
-},
-
-{
-word:"environment",
-hint:"Nature around us",
-definition:"The surroundings and natural world.",
-example:"We should protect the environment."
-},
-
-{
-word:"technology",
-hint:"Modern innovation",
-definition:"Application of scientific knowledge.",
-example:"Technology changes quickly."
-},
-
-/* VERY HARD */
-
-{
-word:"metamorphosis",
-hint:"A complete transformation",
-definition:"A major change in form or structure.",
-example:"A caterpillar undergoes metamorphosis."
-},
-
-{
-word:"microbiology",
-hint:"Study of microorganisms",
-definition:"Science dealing with microscopic organisms.",
-example:"She specializes in microbiology."
-},
-
-{
-word:"cryptocurrency",
-hint:"Digital money",
-definition:"A decentralized digital currency.",
-example:"Bitcoin is a cryptocurrency."
-},
-
-{
-word:"photosynthesis",
-hint:"Plants make food this way",
-definition:"Process plants use sunlight to create energy.",
-example:"Photosynthesis needs sunlight."
-},
-
-{
-word:"international",
-hint:"Between countries",
-definition:"Existing between nations.",
-example:"It was an international event."
-},
-
-{
-word:"biodiversity",
-hint:"Variety of living things",
-definition:"The diversity of plant and animal life.",
-example:"Forests support biodiversity."
-},
-
-{
-word:"unbelievable",
-hint:"Hard to believe",
-definition:"Something extraordinary or shocking.",
-example:"The magic trick was unbelievable."
-},
-
-{
-word:"transportation",
-hint:"Moving people or goods",
-definition:"The act of transporting something.",
-example:"Public transportation saves fuel."
-},
-
-{
-word:"extraordinary",
-hint:"Very unusual",
-definition:"Remarkable or exceptional.",
-example:"She has extraordinary talent."
-},
-
-{
-word:"misunderstanding",
-hint:"Failure to understand correctly",
-definition:"A wrong interpretation.",
-example:"It was just a misunderstanding."
-}
-];
 
 let score = 0;
 let level = 1;
 let hearts = 6;
 let coins = 0;
 let streak = 0;
+
+/* ---- Score tracking (Supabase game_attempts). Must never be able to break the game. ----
+   Hangman's "hearts" are one shared pool spent on wrong letter guesses (and timeouts), not
+   a per-word pass/fail, so each individual letter guess is counted as the correct/wrong
+   unit here (rather than each word), giving an honest, meaningful "guessing accuracy". */
+let correctCount = 0;
+let wrongCount = 0;
+let attemptId = window.EngBooAttempts ? EngBooAttempts.newAttemptId() : null;
+
+function trackAttempt(game){
+  try{
+    if(!window.EngBooAttempts) return;
+    EngBooAttempts.recordAttempt({
+      attemptId: attemptId,
+      game: game,
+      score: score,
+      correct: correctCount,
+      total: correctCount + wrongCount
+    });
+  }catch(e){
+    console.warn("Could not record attempt", e);
+  }
+}
+
+function resetAttemptTracking(){
+  correctCount = 0;
+  wrongCount = 0;
+  attemptId = window.EngBooAttempts ? EngBooAttempts.newAttemptId() : null;
+}
 
 let currentWord = "";
 let guessedLetters = [];
@@ -1191,6 +669,14 @@ document.getElementById("level");
 
 const coinsElement =
 document.getElementById("coins");
+
+// Show the player's real, previously-saved fish balance rather than always starting at 0.
+if (window.EngBooWallet) {
+  EngBooWallet.getBalance().then(balance => {
+    coins = balance;
+    coinsElement.textContent = coins;
+  }).catch(() => {});
+}
 
 const wordDisplay =
 document.getElementById("word-display");
@@ -1399,6 +885,8 @@ function guessLetter(letter,button){
 
   if(currentWord.includes(letter)){
 
+    correctCount++;
+
     updateCatMood("correct");
 
     button.classList.add("correct");
@@ -1445,6 +933,8 @@ function guessLetter(letter,button){
     catSadSound.currentTime = 0;
 
     catSadSound.play().catch(()=>{});
+
+    wrongCount++;
 
     hearts--;
 
@@ -1518,6 +1008,7 @@ streak++;
 if(streak >= 3){
 
   coins += 2;
+  if (window.EngBooWallet) EngBooWallet.earn(2).catch(() => {});
 
   launchConfetti();
 }
@@ -1525,6 +1016,7 @@ if(streak >= 3){
     if(streak >= 5){
 
       coins += 5;
+      if (window.EngBooWallet) EngBooWallet.earn(5).catch(() => {});
     }
 
     score++;
@@ -1593,6 +1085,7 @@ function revealLetter(){
   guessedLetters.push(randomLetter);
 
   coins -= 5;
+  if (window.EngBooWallet) EngBooWallet.spend(5).catch(() => {});
 
   coinsElement.textContent = coins;
 
@@ -1649,6 +1142,7 @@ function startTimer(){
 timeoutSound.currentTime = 0;
 
 timeoutSound.play().catch(()=>{});
+      wrongCount++;
       hearts--;
 
       updateHearts();
@@ -1679,6 +1173,7 @@ updateCatMood("lose");
   // SAVE SCORE
   updateScore("hangman", score);
   submitScore("hangman", score);
+  trackAttempt("hangman");
 
   loseSound.pause();
   loseSound.currentTime = 0;
@@ -1760,8 +1255,10 @@ function restartGame(){
   score = 0;
   level = 1;
   hearts = 6;
-  coins = 0;
   streak = 0;
+  resetAttemptTracking();
+  // fish/coins is a persistent balance carried across games, not reset here - see
+  // EngBooWallet.getBalance() above, which already loaded the real saved amount.
 
   gameEnded = false;
 

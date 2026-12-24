@@ -1,0 +1,82 @@
+.rankings-note{
+  text-align:center;
+  font-size:0.85rem;
+  opacity:0.8;
+  margin:-10px auto 18px;
+  max-width:560px;
+  padding:0 16px;
+}
+
+.rank-list{
+  max-width:560px;
+  margin:28px auto 0;
+  background:rgba(255,255,255,0.12);
+  border-radius:20px;
+  padding:6px 18px;
+  backdrop-filter:blur(10px);
+}
+
+.rank-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 0;
+}
+
+.rank-row:not(:last-child){
+  border-bottom:1px solid rgba(255,255,255,0.18);
+}
+
+.rank-row-pos{
+  width:28px;
+  font-weight:800;
+  opacity:0.85;
+}
+
+.rank-row-avatar{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.rank-row-name{
+  flex:1;
+  font-weight:700;
+}
+
+.rank-row-score{
+  font-weight:700;
+  opacity:0.9;
+}
+
+#yourRankBody{
+  max-width:560px;
+  margin:18px auto 0;
+}
+
+.your-rank-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:rgba(0,0,0,0.2);
+  border:2px dashed rgba(255,255,255,0.4);
+  border-radius:18px;
+  padding:14px 18px;
+}
+
+.your-rank-pos{
+  font-size:1.6rem;
+  font-weight:800;
+}
+
+.your-rank-label{
+  font-size:0.8rem;
+  opacity:0.8;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+.your-rank-score{
+  font-weight:700;
+}

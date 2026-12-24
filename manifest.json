@@ -3,8 +3,8 @@
   "short_name": "EngBoo",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#080b16",
-  "theme_color": "#60d6ff",
+  "background_color": "#ff3c00",
+  "theme_color": "#ff3c00",
   "description": "A premium arcade-style English learning platform.",
   "icons": [
     {

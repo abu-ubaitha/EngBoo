@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="copyright" content="EngBoo 2026">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Games - EngBoo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="page-base.css">
+<link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="games.css">
+</head>
+<body class="mode-spellbee">
+
+<section class="carousel-section" id="games">
+
+<h2 class="section-title">Choose Your Mode</h2>
+
+<div class="carousel-wrapper">
+
+<button class="arrow arrow-left" id="prevBtn">&#8249;</button>
+<button class="arrow arrow-right" id="nextBtn">&#8250;</button>
+
+<div class="carousel-track" id="carouselTrack">
+
+<div class="game-slide">
+<div class="game-card spellbee-card" data-game="spellbee">
+
+<div>
+<div class="game-tag">SPELLING ARENA</div>
+<h2>Spell Bee</h2>
+<p>
+Fast-paced spelling battles with combo streaks, XP rewards, and competitive rankings.
+</p>
+</div>
+
+<div class="game-stats" id="stats-spellbee"></div>
+
+<div class="game-actions">
+<a href="SpellBee.html" class="play-btn">Play Now</a>
+</div>
+
+</div>
+</div>
+
+<div class="game-slide">
+<div class="game-card spot-card" data-game="spot">
+
+<div>
+<div class="game-tag">GRAMMAR DETECTIVE</div>
+<h2>Spot The Error</h2>
+<p>
+Find grammar mistakes under pressure with satisfying effects and arcade-style progression.
+</p>
+</div>
+
+<div class="game-stats" id="stats-spot"></div>
+
+<div class="game-actions">
+<a href="SpotTheError.html" class="play-btn">Play Now</a>
+</div>
+
+</div>
+</div>
+
+<div class="game-slide">
+<div class="game-card hangman-card" data-game="hangman">
+
+<div>
+<div class="game-tag">WORD SURVIVAL</div>
+<h2>Hangman</h2>
+<p>
+Classic hangman redesigned with modern visuals, pressure mechanics, and competitive gameplay.
+</p>
+</div>
+
+<div class="game-stats" id="stats-hangman"></div>
+
+<div class="game-actions">
+<a href="Hangman.html" class="play-btn">Play Now</a>
+
+</div>
+
+</div>
+</div>
+
+<div class="game-slide">
+<div class="game-card coming-card">
+
+<div>
+<div class="game-tag">COMING SOON</div>
+<h2>More Games Incoming</h2>
+<p>
+Typing races, pronunciation battles, speed quizzes, vocabulary PvP, and more are coming soon.
+</p>
+</div>
+
+<div class="game-actions">
+<a href="#" class="play-btn" aria-disabled="true">Coming Soon</a>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="games-filter-row" role="group" aria-label="Filter games by skill">
+  <button type="button" class="games-filter-chip is-active" data-filter="all">All Games</button>
+  <button type="button" class="games-filter-chip" data-filter="spelling">Spelling</button>
+  <button type="button" class="games-filter-chip" data-filter="grammar">Grammar</button>
+  <button type="button" class="games-filter-chip" data-filter="vocabulary">Vocabulary</button>
+  <button type="button" class="games-filter-chip" data-filter="soon" disabled title="More categories coming soon">Listening (soon)</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="supabase.js"></script>
+<script src="storage.js"></script>
+<script src="attempts.js"></script>
+<script src="config.js"></script>
+<script src="stats.js"></script>
+<script src="wallet.js"></script>
+<script src="nav-shell.js" defer></script>
+
+<script>
+
+const track = document.getElementById('carouselTrack');
+const nextBtn = document.getElementById('nextBtn');
+const prevBtn = document.getElementById('prevBtn');
+const body = document.body;
+
+const modes = [
+  'mode-spellbee',
+  'mode-spot',
+  'mode-hangman',
+  'mode-comingsoon'
+];
+
+var currentIndex = 0; // var (not let) so games.js can jump the carousel via window.currentIndex
+
+function updateCarousel(){
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  body.className = '';
+  body.classList.add(modes[currentIndex]);
+}
+
+nextBtn.addEventListener('click', () => {
+  currentIndex++;
+  if (currentIndex >= modes.length) currentIndex = 0;
+  updateCarousel();
+});
+
+prevBtn.addEventListener('click', () => {
+  currentIndex--;
+  if (currentIndex < 0) currentIndex = modes.length - 1;
+  updateCarousel();
+});
+
+</script>
+
+<script src="games.js"></script>
+
+</body>
+</html>
